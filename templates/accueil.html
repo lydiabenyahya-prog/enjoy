@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENJOY! Restauration à domicile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='acceuil.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>Enjoy!</h1>
+            <h2>Plateforme de livraison</h2>
+            <!-- Logo positionné en haut à droite -->
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo">
+        </div>
+    </header>
+    
+    <main>
+        <h1>Bienvenue sur l'Accueil</h1>
+        <p>Vous êtes connecté !</p>
+
+        <nav>
+            <a href="pagederecherche">Recherchez un restaurant</a> - 
+            <a href="restaurants_disponibles">Restaurants Disponibles</a> - 
+            <a href="profil">Votre profil</a> - 
+            <a href="{{ url_for('connexion') }}">Se déconnecter</a>
+        </nav>
+
+        <p>Savourez vos plats préférés, livrés chez vous !</p>
+    </main>
+</body>
+</html>

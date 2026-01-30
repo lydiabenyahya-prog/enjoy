@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ restaurant.nom }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="background">
+    <h1>{{ restaurant.nom }}</h1>
+    <p><strong>Adresse :</strong> {{ restaurant.adresse }}</p>
+    <p><strong>Code Postal :</strong> {{ restaurant.code_postal }}</p>
+    <p><strong>Mot Clé :</strong> {{ restaurant.mot_cle }}</p>
+
+    <h2>Plats Disponibles</h2>
+    <form method="POST">
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Sélection</th>
+                    <th>Nom</th>
+                    <th>Description</th>
+                    <th>Prix</th>
+                    <th>Photo</th> 
+                    <th>Quantité</th> 
+                </tr>
+            </thead>
+            <tbody>
+                {% for plat in plats %}
+                <tr>
+                    <td>
+                        <input type="checkbox" name="plats" value="{{ plat.nom }}">
+                    </td>
+                    <td>{{ plat.nom }}</td>
+                    <td>{{ plat.descriptions }}</td>
+                    <td>{{ plat.prix }} €</td>
+                    <td>
+                        {% if plat.photo_url %}
+                        <!-- Afficher l'image si elle est disponible -->
+                        <img src="{{ url_for('static', filename=plat.photo_url.split('static/')[1]) }}" alt="{{ plat.nom }}" style="width: 100px; height: auto;" />
+                        {% else %}
+                        <!-- Message si aucune photo n'est disponible -->
+                        <p>Aucune image disponible</p>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <!-- Champ pour saisir la quantité -->
+                        <input type="number" name="quantite_{{ plat.nom }}" min="0" value="0">
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <h3>Vos Informations</h3>
+        <label for="client_nom">Nom :</label>
+        <input type="text" name="client_nom" id="client_nom" required>
+        <br>
+        <label for="client_adresse">Adresse :</label>
+        <input type="text" name="client_adresse" id="client_adresse" required>
+        <br>
+        <button type="submit">Passer la Commande</button>
+    </form>
+    
+    <h2>Avis des Clients</h2>
+    <ul>
+        {% for avis in avis %}
+        <li>
+            <strong>Note :</strong> {{ avis.note }}<br>
+            <strong>Commentaire :</strong> {{ avis.commentaire }}
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil Utilisateur</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>Bienvenue {{ client.prenom }} {{ client.nom }}</h1>
+    <p>Email : {{ client.email }}</p>
+    <p>Points de fidélité : {{ client.points_de_fidelite }}</p>
+    <p>Nombre de parrainages : {{ parrainages[0] }}</p>
+
+    <h2>Historique des commandes</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Restaurant</th>
+                <th>Montant</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for commande in commandes %}
+            <tr>
+                <td>{{ commande.date }}</td>
+                <td>{{ commande.restaurant_nom }}</td>
+                <td>{{ commande.montant }} €</td>
+                <td>{{ commande.statut }}</td>
+                <td>
+                    {% if commande.statut == 'En cours' %}
+                        <form method="POST" action="{{ url_for('annuler_commande', commande_id=commande.idCommande) }}">
+                            <button type="submit" class="btn btn-danger">Annuler</button>
+                        </form>
+                    {% elif commande.statut == 'Livrée' %}
+                        <form method="POST">
+                            <input type="hidden" name="commande_id" value="{{ commande.idCommande }}">
+                            <input type="number" name="note" min="1" max="5" required placeholder="Note">
+                            <textarea name="commentaire" placeholder="Votre commentaire"></textarea>
+                            <button type="submit" name="action" value="noter">Noter</button>
+                        </form>
+                    {% else %}
+                        <span>Non annulable</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Parrainez un ami</h2>
+    <form method="POST" action="{{ url_for('parrainage') }}">
+        <label for="email">Email du filleul :</label>
+        <input type="email" name="email" id="email" required>
+        <button type="submit">Parrainer</button>
+    </form>
+
+    <a href="{{ url_for('deconnexion') }}">Se déconnecter</a>
+</body>
+</html>

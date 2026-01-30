@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation de commande</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="background">
+    <h1>Confirmation de votre commande</h1>
+    
+    {% if commande %}
+    <p><strong>Commande ID :</strong> {{ commande[0] }}</p>
+    <p><strong>Date :</strong> {{ commande[1] }}</p>
+    <p><strong>Montant total :</strong> {{ commande[2] }} €</p>
+    <p><strong>Restaurant :</strong> {{ commande[3] }}</p>
+    <p><strong>Statut de la commande :</strong> Confirmée</p>
+    {% else %}
+    <p>Cette commande n'existe pas.</p>
+    {% endif %}
+    
+    <a href="{{ url_for('connexion') }}">Retour à l'accueil</a>
+</body>
+</html>

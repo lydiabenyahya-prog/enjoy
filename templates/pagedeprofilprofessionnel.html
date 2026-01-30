@@ -1,0 +1,31 @@
+<h1>Profil de {{ livreur[0] }}</h1>
+
+<h2>Villes couvertes</h2>
+<ul>
+    {% for ville in villes %}
+    <li>{{ ville }}</li>
+    {% endfor %}
+</ul>
+
+<h2>Commandes en attente</h2>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Ville</th>
+        <th>Statut</th>
+        <th>Actions</th>
+    </tr>
+    {% for commande in commandes %}
+    <tr>
+        <td>{{ commande[0] }}</td>
+        <td>{{ commande[1] }}</td>
+        <td>{{ commande[2] }}</td>
+        <td>
+            {% if commande[2] == 'attente' %}
+            <form method="post">
+                <input type="hidden" name="commande_id" value="{{ commande[0] }}">
+                <button type="submit" name="action" value="prendre">Prendre en charge</button>
+            </form>
+            {% elif commande[2] == 'en livraison' %}
+            <form method="post">
+                <input type

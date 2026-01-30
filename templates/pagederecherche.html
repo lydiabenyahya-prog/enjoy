@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Recherche de Restaurants</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="background">
+
+    <!-- Header avec logo et titre -->
+    <header>
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo">
+        <h1>Bienvenue sur Enjoy! Recherche de Restaurants</h1>
+    </header>
+
+    <!-- Formulaire de recherche -->
+    <div class="form-container">
+        <form method="POST">
+            <label for="nom">Nom du Restaurant :</label>
+            <input type="text" name="nom" value="{{ request.form['nom'] if request.form else '' }}"><br><br>
+
+            <label for="note_min">Note Minimum :</label>
+            <input type="number" name="note_min" value="{{ request.form['note_min'] if request.form else '' }}"><br><br>
+
+            <label for="note_max">Note Maximum :</label>
+            <input type="number" name="note_max" value="{{ request.form['note_max'] if request.form else '' }}"><br><br>
+
+            <label for="min_avis">Nombre Minimum d'Avis :</label>
+            <input type="number" name="min_avis" value="{{ request.form['min_avis'] if request.form else '' }}"><br><br>
+
+            <label for="mot_cle">Mot Clé :</label>
+            <input type="text" name="mot_cle" value="{{ request.form['mot_cle'] if request.form else '' }}"><br><br>
+
+            <label for="code_postal">Code Postal :</label>
+            <input type="text" name="code_postal" value="{{ request.form['code_postal'] if request.form else '' }}"><br><br>
+
+            <button type="submit">Rechercher</button>
+        </form>
+    </div>
+
+    <!-- Résultats de la recherche -->
+    {% if results %}
+        <div class="results-list">
+            <h2>Résultats de la recherche :</h2>
+            <ul>
+                {% for restaurant in results %}
+                    <li>
+                        <h3>{{ restaurant[1] }}</h3>
+                        <p>{{ restaurant[2] }}</p>
+                        <p>Note Moyenne : {{ '{:.2f}'.format(restaurant[3]) }} ({{ restaurant[4] }} avis)</p>
+                        <a href="{{ url_for('restaurant_page', restaurant_id=restaurant[0]) }}">Voir le restaurant</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% else %}
+        <p>Aucun restaurant trouvé avec ces critères.</p>
+    {% endif %}
+
+</body>
+</html>

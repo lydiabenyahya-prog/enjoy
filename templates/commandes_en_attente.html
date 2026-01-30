@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Commandes en Attente</title>
+</head>
+<body>
+    <h1>Commandes en Attente</h1>
+    <table>
+        <tr>
+            <th>ID Commande</th>
+            <th>Date</th>
+            <th>Montant</th>
+            <th>Localisation</th>
+            <th>Action</th>
+        </tr>
+        {% for commande in commandes %}
+        <tr>
+            <td>{{ commande[0] }}</td>
+            <td>{{ commande[1] }}</td>
+            <td>{{ commande[2] }}</td>
+            <td>{{ commande[3] }}</td>
+            <td>
+                <form action="{{ url_for('prendre_commande', commande_id=commande[0]) }}" method="POST">
+                    <button type="submit">Prendre en Charge</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('livreur_dashboard') }}">Retour au tableau de bord</a>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord du livreur</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>Tableau de bord du livreur</h1>
+    <p>Bienvenue, livreur !</p>
+
+    <h2>Actions disponibles</h2>
+    <ul>
+        <li><a href="{{ url_for('get_villes') }}">Afficher mes villes couvertes</a></li>
+        <li><a href="{{ url_for('get_commandes') }}">Afficher les commandes en attente</a></li>
+    </ul>
+
+    <h2>Mettre à jour mon statut</h2>
+    <form action="{{ url_for('set_statut') }}" method="POST">
+        <label for="statut">Statut :</label>
+        <select name="statut" id="statut">
+            <option value="En service">En service</option>
+            <option value="En attente de commande">En attente de commande</option>
+            <option value="En course">En course</option>
+        </select>
+        <button type="submit">Mettre à jour</button>
+    </form>
+
+    <a href="{{ url_for('livreur_deconnexion') }}">Déconnexion</a>
+</body>
+</html>

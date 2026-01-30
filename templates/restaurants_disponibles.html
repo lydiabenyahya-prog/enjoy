@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurants Disponibles</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="background">
+    <h1>Liste des Restaurants Disponibles</h1>
+    <ul>
+        {% for restaurant in restaurants %}
+        <li>
+            <h2>{{ restaurant.nom }}</h2>
+            <p>{{ restaurant.adresse }}</p>
+            <p><strong>Mot Clé :</strong> {{ restaurant.mot_cle }}</p>
+            <a href="{{ url_for('restaurant_page', restaurant_id=restaurant.idrestaurant) }}">Voir le restaurant</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

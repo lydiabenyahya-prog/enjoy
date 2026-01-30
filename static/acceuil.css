@@ -1,0 +1,71 @@
+/* Général */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+    text-align: center;
+    background: url('enjoy.webp') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* En-tête */
+header {
+    background-color: rgba(0, 0, 0, 0.7); 
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.header-container {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Titre et sous-titre */
+h1 {
+    margin: 0;
+    font-size: 3em;
+    color: #ff6347; /* Rouge tomate */
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.5em;
+    color: #ffa07a; /* Saumon clair */
+}
+
+/* Logo */
+header .logo {
+    margin-top: 10px;
+    width: 150px;
+    height: auto; /* Maintient les proportions */
+}
+
+/* Navigation */
+nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #ffa07a; /* Saumon clair */
+    font-size: 1.2em;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #ff6347; /* Rouge tomate */
+}
+
+/* Contenu principal */
+main {
+    padding: 50px 20px;
+    background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent pour le texte */
+    border-radius: 10px;
+    display: inline-block;
+}
+
+p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    color: #ffffff;
+}

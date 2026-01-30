@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='inscription.css') }}">
+</head>
+<body>
+    <div style="text-align: center; margin-bottom: 20px;">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo Enjoy" style="width: 100px;">
+        <h1>Inscription</h1>
+    </div>
+    <form method="POST">
+        <label for="email">Email :</label>
+        <input type="email" name="email" id="email" placeholder="Entrez votre adresse email" required>
+
+        <label for="nom">Nom :</label>
+        <input type="text" name="nom" id="nom" placeholder="Entrez votre nom" required>
+
+        <label for="prenom">Prénom :</label>
+        <input type="text" name="prenom" id="prenom" placeholder="Entrez votre prénom" required>
+
+        <label for="num_tel">Numéro de téléphone :</label>
+        <input type="tel" name="num_tel" id="num_tel" placeholder="06XXXXXXXX" pattern="0[0-9]{9}" required>
+
+        <label for="mdp">Mot de passe :</label>
+        <input type="password" name="mdp" id="mdp" placeholder="Entrez votre mot de passe" required>
+
+        <label for="code_postal">Code Postal :</label>
+        <input type="text" name="code_postal" id="code_postal" placeholder="75000" pattern="\d{5}" required>
+
+        <!-- Informations de la carte bancaire -->
+        <h3>Informations de la carte bancaire</h3>
+        <label for="cb_numero">Numéro de carte :</label>
+        <input type="text" name="cb_numero" id="cb_numero" maxlength="8" minlength="8" placeholder="12345678" required>
+        <label for="cb_date_expiration">Date d'expiration :</label>
+        <input type="month" name="cb_date_expiration" id="cb_date_expiration" required>
+
+        <label for="cb_cryptogramme">Cryptogramme :</label>
+        <input type="text" name="cb_cryptogramme" id="cb_cryptogramme" maxlength="3" pattern="\d{3}" placeholder="123" required>
+
+        <button type="submit">S'inscrire</button>
+    </form>
+</body>
+</html>

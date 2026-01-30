@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villes couvertes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>Villes couvertes par le livreur</h1>
+    <ul>
+        {% for ville in villes %}
+            <li>{{ ville }}</li>
+        {% else %}
+            <li>Aucune ville couverte.</li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('livreur_dashboard') }}">Retour au tableau de bord</a>
+</body>
+</html>
